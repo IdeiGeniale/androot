@@ -2,9 +2,27 @@
 Androot is the easy way to root your Android device.
 
 ### How To Use
-1. Download the executable file for your platform in Releases
-2. Run it
-3. Done
+
+> **Linux only for now.** androot does not unlock your bootloader or patch images for you. It walks you through the flashing steps and refuses to flash when a safety check fails.
+
+**Before you start, you need:**
+- `adb` and `fastboot` installed
+- udev rules for your device (the app's **Run doctor** button tells you what's missing)
+- USB debugging enabled and the bootloader unlocked on your phone
+- Your stock `boot` or `init_boot` image, patched in Magisk or KernelSU
+
+**Steps:**
+1. Download the AppImage from Releases.
+2. Make it executable and run it:
+   ```bash
+   chmod +x androot-gui-x86_64.AppImage
+   ./androot-gui-x86_64.AppImage
+   ```
+   If it fails with a FUSE error, install `libfuse2` or run it with `--appimage-extract-and-run`.
+3. **Device tab:** click **Run doctor**, then **Read device info**.
+4. **Images tab:** push your stock image to the phone, patch it in the Magisk or KernelSU app, then pull the patched image back. Then click **Reboot to bootloader**.
+5. **Flash tab:** click **Run safety checks**. Use the dry run first to see the exact command, then untick dry run and type the confirmation phrase to flash.
+6. Reboot your phone.
 
 ## What it does
 - Reads your device over ADB and recommends `boot` or `init_boot`
